@@ -40,9 +40,85 @@ const config: Config = {
           DEFAULT: "var(--destructive)",
           foreground: "var(--destructive-foreground)",
         },
+        success: {
+          DEFAULT: "var(--success)",
+          soft: "var(--success-soft)",
+        },
+        warning: {
+          DEFAULT: "var(--warning)",
+          soft: "var(--warning-soft)",
+        },
+        info: {
+          DEFAULT: "var(--info)",
+          soft: "var(--info-soft)",
+        },
         border: "var(--border)",
         input: "var(--input)",
         ring: "var(--ring)",
+        canvas: "var(--canvas)",
+        surface: {
+          DEFAULT: "var(--surface)",
+          soft: "var(--surface-soft)",
+          muted: "var(--surface-muted)",
+          contrast: "var(--surface-contrast)",
+          overlay: "var(--surface-overlay)",
+        },
+        ink: {
+          DEFAULT: "var(--ink)",
+          soft: "var(--ink-soft)",
+          muted: "var(--ink-muted)",
+          inverse: "var(--ink-inverse)",
+        },
+        line: {
+          DEFAULT: "var(--line)",
+          strong: "var(--line-strong)",
+        },
+        olive: {
+          DEFAULT: "var(--olive)",
+          soft: "var(--olive-soft)",
+          strong: "var(--olive-strong)",
+        },
+        emerald: {
+          DEFAULT: "var(--emerald)",
+          deep: "var(--emerald-deep)",
+          soft: "var(--emerald-soft)",
+        },
+        gold: {
+          DEFAULT: "var(--gold)",
+          strong: "var(--gold-strong)",
+          soft: "var(--gold-soft)",
+        },
+        night: {
+          DEFAULT: "var(--night)",
+          soft: "var(--night-soft)",
+        },
+        wheat: {
+          DEFAULT: "var(--wheat)",
+          soft: "var(--wheat-soft)",
+        },
+        offer: {
+          bg: "var(--offer-bg)",
+          border: "var(--offer-border)",
+          text: "var(--offer-text)",
+          accent: "var(--offer-accent)",
+        },
+        demand: {
+          bg: "var(--demand-bg)",
+          border: "var(--demand-border)",
+          text: "var(--demand-text)",
+          accent: "var(--demand-accent)",
+        },
+        partner: {
+          bg: "var(--partner-bg)",
+          border: "var(--partner-border)",
+          text: "var(--partner-text)",
+          accent: "var(--partner-accent)",
+        },
+        acceptance: {
+          bg: "var(--acceptance-bg)",
+          border: "var(--acceptance-border)",
+          text: "var(--acceptance-text)",
+        },
         brand: {
           50: "#DAFBE1",
           100: "#ACEEBB",
@@ -61,9 +137,19 @@ const config: Config = {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+      maxWidth: {
+        shell: "1720px",
+      },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
+        sans: ["Manrope", "Segoe UI", "system-ui", "sans-serif"],
+        display: ["Sora", "Manrope", "Segoe UI", "sans-serif"],
         mono: ["JetBrains Mono", "SF Mono", "monospace"],
+      },
+      boxShadow: {
+        panel: "0 22px 60px rgba(17, 17, 17, 0.06)",
+        soft: "0 14px 36px rgba(17, 17, 17, 0.05)",
+        strong: "0 24px 80px rgba(17, 17, 17, 0.18)",
+        glow: "0 12px 32px rgba(34, 197, 94, 0.18)",
       },
       keyframes: {
         "accordion-down": {

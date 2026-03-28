@@ -1,0 +1,296 @@
+{
+  "project": "AGRO VELES - Premium Agro Trading Platform",
+  "version": "1.0",
+  "lastUpdated": "2024-01-15",
+  
+  "budgets": {
+    "timing": {
+      "FCP": {
+        "description": "First Contentful Paint",
+        "target": {
+          "desktop": 1800,
+          "mobile": 3000
+        },
+        "unit": "ms",
+        "priority": "P0"
+      },
+      "LCP": {
+        "description": "Largest Contentful Paint",
+        "target": {
+          "desktop": 2500,
+          "mobile": 4000
+        },
+        "unit": "ms",
+        "priority": "P0"
+      },
+      "FID": {
+        "description": "First Input Delay",
+        "target": {
+          "desktop": 100,
+          "mobile": 100
+        },
+        "unit": "ms",
+        "priority": "P0"
+      },
+      "INP": {
+        "description": "Interaction to Next Paint",
+        "target": {
+          "desktop": 200,
+          "mobile": 200
+        },
+        "unit": "ms",
+        "priority": "P0"
+      },
+      "CLS": {
+        "description": "Cumulative Layout Shift",
+        "target": {
+          "desktop": 0.1,
+          "mobile": 0.1
+        },
+        "unit": "score",
+        "priority": "P0"
+      },
+      "TTFB": {
+        "description": "Time to First Byte",
+        "target": {
+          "desktop": 600,
+          "mobile": 600
+        },
+        "unit": "ms",
+        "priority": "P1"
+      },
+      "TBT": {
+        "description": "Total Blocking Time",
+        "target": {
+          "desktop": 200,
+          "mobile": 200
+        },
+        "unit": "ms",
+        "priority": "P1"
+      },
+      "SpeedIndex": {
+        "description": "Speed Index",
+        "target": {
+          "desktop": 3400,
+          "mobile": 4300
+        },
+        "unit": "ms",
+        "priority": "P2"
+      }
+    },
+    
+    "resources": {
+      "javascript": {
+        "initial": {
+          "size": 200000,
+          "unit": "bytes",
+          "gzip": true
+        },
+        "total": {
+          "size": 500000,
+          "unit": "bytes",
+          "gzip": true
+        },
+        "chunks": {
+          "max": 10,
+          "maxSize": 100000
+        }
+      },
+      "css": {
+        "initial": {
+          "size": 50000,
+          "unit": "bytes",
+          "gzip": true
+        },
+        "critical": {
+          "size": 15000,
+          "unit": "bytes",
+          "inline": true
+        }
+      },
+      "images": {
+        "firstView": {
+          "size": 100000,
+          "unit": "bytes"
+        },
+        "total": {
+          "size": 500000,
+          "unit": "bytes"
+        },
+        "format": ["webp", "avif"],
+        "lazyThreshold": 1000
+      },
+      "fonts": {
+        "total": {
+          "size": 100000,
+          "unit": "bytes"
+        },
+        "format": "woff2",
+        "preload": ["critical"]
+      },
+      "totalPageWeight": {
+        "size": 1000000,
+        "unit": "bytes",
+        "excludeLazy": true
+      }
+    },
+    
+    "requests": {
+      "initial": {
+        "count": 15,
+        "include": ["html", "css", "js", "fonts", "api"]
+      },
+      "api": {
+        "pageLoad": 5,
+        "concurrent": 3
+      },
+      "websocket": {
+        "messagesPerSecond": 30,
+        "throttle": true
+      },
+      "thirdParty": {
+        "count": 3,
+        "scripts": ["analytics", "monitoring", "feedback"]
+      }
+    },
+    
+    "api": {
+      "responseTime": {
+        "p50": 200,
+        "p95": 500,
+        "p99": 1000,
+        "unit": "ms"
+      },
+      "responseSize": {
+        "orderBook": {
+          "size": 100000,
+          "unit": "bytes"
+        },
+        "calculate": {
+          "size": 10000,
+          "unit": "bytes"
+        }
+      }
+    },
+    
+    "memory": {
+      "heap": {
+        "initial": 50000000,
+        "afterLoad": 100000000,
+        "unit": "bytes"
+      },
+      "orderBook": {
+        "maxItems": 10000,
+        "cleanupInterval": 300000
+      }
+    }
+  },
+  
+  "thresholds": {
+    "warning": 0.9,
+    "error": 1.0
+  },
+  
+  "pages": {
+    "/": {
+      "name": "Home/Landing",
+      "budgets": {
+        "LCP": 2500,
+        "FCP": 1800,
+        "resources": {
+          "js": 150000,
+          "css": 30000
+        }
+      }
+    },
+    "/calculator": {
+      "name": "Deal Calculator",
+      "budgets": {
+        "LCP": 2000,
+        "INP": 100,
+        "resources": {
+          "js": 180000,
+          "css": 40000
+        },
+        "api": {
+          "calculate": {
+            "responseTime": 100
+          }
+        }
+      }
+    },
+    "/order-book": {
+      "name": "Order Book",
+      "budgets": {
+        "LCP": 2500,
+        "INP": 150,
+        "resources": {
+          "js": 200000,
+          "css": 50000
+        },
+        "memory": {
+          "maxItems": 5000
+        }
+      }
+    },
+    "/dashboard": {
+      "name": "Dashboard",
+      "budgets": {
+        "LCP": 3000,
+        "resources": {
+          "js": 250000,
+          "css": 60000
+        }
+      }
+    },
+    "/login": {
+      "name": "Login",
+      "budgets": {
+        "LCP": 1500,
+        "resources": {
+          "js": 50000,
+          "css": 20000
+        }
+      }
+    }
+  },
+  
+  "ci": {
+    "enabled": true,
+    "lighthouse": {
+      "runs": 3,
+      "preset": "desktop",
+      "assertions": {
+        "categories:performance": ["error", { "minScore": 0.9 }],
+        "categories:accessibility": ["error", { "minScore": 1 }],
+        "categories:best-practices": ["warn", { "minScore": 0.9 }],
+        "categories:seo": ["warn", { "minScore": 0.8 }]
+      }
+    },
+    "bundlewatch": {
+      "files": [
+        {
+          "path": ".next/static/chunks/*.js",
+          "maxSize": "100kb"
+        },
+        {
+          "path": ".next/static/css/*.css",
+          "maxSize": "50kb"
+        }
+      ]
+    }
+  },
+  
+  "monitoring": {
+    "realUserMonitoring": {
+      "enabled": true,
+      "sampleRate": 0.1,
+      "metrics": ["LCP", "FID", "CLS", "INP", "FCP", "TTFB"]
+    },
+    "synthetic": {
+      "enabled": true,
+      "frequency": "1h",
+      "locations": ["us-east", "eu-west", "asia-east"]
+    }
+  }
+}

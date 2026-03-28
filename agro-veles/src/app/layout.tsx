@@ -1,9 +1,11 @@
-import type { Metadata } from "next";
-import "./globals.css";
+import type { Metadata } from 'next';
+import './globals.css';
+import { ThemeController } from '@/components/shared';
 
 export const metadata: Metadata = {
-  title: "AGRO VELES - Торговая платформа",
-  description: "Premium агро-трейдинговая платформа для расчёта сделок и управления заявками",
+  title: 'AGRO VELES | B2B агротрейдинг и агентские услуги',
+  description:
+    'B2B-площадка AGRO VELES для публикации предложений, спроса, партнерских запросов и агентского сопровождения сделок на агрорынке.',
 };
 
 export default function RootLayout({
@@ -12,8 +14,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ru" className="dark">
-      <body className="antialiased min-h-screen bg-[#0D1117]">
+    <html lang="ru" suppressHydrationWarning>
+      <body className="min-h-screen bg-background text-foreground antialiased">
+        <ThemeController />
         {children}
       </body>
     </html>

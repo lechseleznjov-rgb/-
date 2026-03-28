@@ -1,9 +1,9 @@
 'use client';
 
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
-import { CalculatorInputs, CalculationResults, SavedCalculation } from '@/types';
-import { UserMode, TaxMode } from '@/types/enums';
+import { createJSONStorage, persist } from 'zustand/middleware';
+import { CalculationResults, CalculatorInputs, Order, SavedCalculation } from '@/types';
+import { ListingBoard, TaxMode, UserMode } from '@/types/enums';
 import { calculateResults } from '@/lib/calculations';
 
 interface CalculatorStore extends CalculatorInputs {
@@ -15,12 +15,13 @@ interface CalculatorStore extends CalculatorInputs {
   loadCalculation: (id: string) => void;
   deleteCalculation: (id: string) => void;
   reset: () => void;
-  fillFromOrder: (order: { price: number; priceWithVAT: boolean; volume: number }) => void;
+  fillFromOrder: (order: Order) => void;
 }
 
 const initialInputs: CalculatorInputs = {
   mode: UserMode.TRADER,
   taxMode: TaxMode.OSNO,
+  agentCommission: null,
   sellerPrice: null,
   sellerPriceWithVAT: true,
   buyerPrice: null,
@@ -32,9 +33,19 @@ const initialInputs: CalculatorInputs = {
   tariff: 3.5,
   paymentDays: 0,
   financingRate: 18,
-  useAgrovelesLogistics: false,
-  proposeAgroveles: false,
+  useAgrovelesLogistics: true,
+  proposeAgroveles: true,
 };
+
+let recalculateTimer: ReturnType<typeof setTimeout> | null = null;
+
+function scheduleRecalculation(calculate: () => void) {
+  if (recalculateTimer) {
+    clearTimeout(recalculateTimer);
+  }
+
+  recalculateTimer = setTimeout(calculate, 120);
+}
 
 export const useCalculatorStore = create<CalculatorStore>()(
   persist(
@@ -45,8 +56,7 @@ export const useCalculatorStore = create<CalculatorStore>()(
 
       setInput: (key, value) => {
         set((state) => ({ ...state, [key]: value }));
-        // Auto-calculate after a short delay
-        setTimeout(() => get().calculate(), 50);
+        scheduleRecalculation(() => get().calculate());
       },
 
       calculate: () => {
@@ -57,7 +67,10 @@ export const useCalculatorStore = create<CalculatorStore>()(
 
       saveCalculation: (name) => {
         const state = get();
-        if (!state.results) return;
+
+        if (!state.results) {
+          return;
+        }
 
         const saved: SavedCalculation = {
           id: crypto.randomUUID(),
@@ -65,6 +78,7 @@ export const useCalculatorStore = create<CalculatorStore>()(
           inputs: {
             mode: state.mode,
             taxMode: state.taxMode,
+            agentCommission: state.agentCommission,
             sellerPrice: state.sellerPrice,
             sellerPriceWithVAT: state.sellerPriceWithVAT,
             buyerPrice: state.buyerPrice,
@@ -83,15 +97,17 @@ export const useCalculatorStore = create<CalculatorStore>()(
           createdAt: new Date().toISOString(),
         };
 
-        set((state) => ({
-          savedCalculations: [saved, ...state.savedCalculations].slice(0, 50),
+        set((currentState) => ({
+          savedCalculations: [saved, ...currentState.savedCalculations].slice(0, 25),
         }));
       },
 
       loadCalculation: (id) => {
-        const state = get();
-        const saved = state.savedCalculations.find((c) => c.id === id);
-        if (!saved) return;
+        const saved = get().savedCalculations.find((calculation) => calculation.id === id);
+
+        if (!saved) {
+          return;
+        }
 
         set({
           ...saved.inputs,
@@ -101,7 +117,7 @@ export const useCalculatorStore = create<CalculatorStore>()(
 
       deleteCalculation: (id) => {
         set((state) => ({
-          savedCalculations: state.savedCalculations.filter((c) => c.id !== id),
+          savedCalculations: state.savedCalculations.filter((calculation) => calculation.id !== id),
         }));
       },
 
@@ -110,20 +126,36 @@ export const useCalculatorStore = create<CalculatorStore>()(
       },
 
       fillFromOrder: (order) => {
-        set({
-          sellerPrice: order.price,
-          sellerPriceWithVAT: order.priceWithVAT,
+        const nextInputs: Partial<CalculatorStore> = {
           volume: order.volume,
-        });
-        setTimeout(() => get().calculate(), 50);
+          paymentDays: order.paymentDays,
+          proposeAgroveles:
+            order.board === ListingBoard.PARTNER_REQUESTS ||
+            order.board === ListingBoard.COMPANY_DEMAND,
+        };
+
+        if (order.board === ListingBoard.COMPANY_OFFERS) {
+          nextInputs.sellerPrice = order.price;
+          nextInputs.sellerPriceWithVAT = order.priceWithVAT;
+        } else {
+          nextInputs.buyerPrice = order.price;
+          nextInputs.buyerPriceWithVAT = order.priceWithVAT;
+          nextInputs.mode = UserMode.TRADER;
+        }
+
+        set(nextInputs);
+        scheduleRecalculation(() => get().calculate());
       },
     }),
     {
-      name: 'calculator-storage',
+      name: 'agroveles-calculator',
+      storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
         savedCalculations: state.savedCalculations,
         mode: state.mode,
         taxMode: state.taxMode,
+        tariff: state.tariff,
+        financingRate: state.financingRate,
       }),
     }
   )

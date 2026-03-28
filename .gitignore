@@ -1,0 +1,9 @@
+node_modules/
+**/node_modules/
+
+*.log
+**/*.log
+
+agro-veles/dist/cache/
+
+*.zip

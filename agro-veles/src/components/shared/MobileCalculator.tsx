@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { CalculatorContainer } from '@/components/calculator';
+import { Calculator } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Calculator, X } from 'lucide-react';
+import { CalculatorContainer } from '@/components/calculator';
 
 export function MobileCalculator() {
   const [open, setOpen] = useState(false);
@@ -12,14 +12,13 @@ export function MobileCalculator() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button 
-          className="lg:hidden fixed bottom-20 right-4 z-40 bg-brand-500 hover:bg-brand-600 rounded-full w-14 h-14 shadow-lg"
-        >
-          <Calculator className="w-6 h-6" />
+        <Button className="fixed bottom-[5.8rem] right-4 z-40 h-12 rounded-full border border-[color:var(--bottom-bar-border)] bg-[color:var(--foreground)] px-5 text-sm font-semibold text-[color:var(--ink-inverse)] shadow-panel hover:brightness-[1.04] lg:hidden">
+          <Calculator className="icon-action mr-2" />
+          Калькулятор
         </Button>
       </SheetTrigger>
-      <SheetContent side="bottom" className="h-[85vh] bg-[#0D1117] border-[#30363D] p-0">
-        <div className="h-full pb-20">
+      <SheetContent side="bottom" className="h-[92vh] border-none bg-transparent p-0 shadow-none">
+        <div className="h-full rounded-t-[2rem] border border-line bg-background p-4">
           <CalculatorContainer />
         </div>
       </SheetContent>

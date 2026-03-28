@@ -21,3 +21,11 @@ export function formatNumber(value: number): string {
 export function formatPercent(value: number): string {
   return `${value.toFixed(2)}%`;
 }
+
+export function formatDate(value: string): string {
+  return new Intl.DateTimeFormat('ru-RU', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  }).format(new Date(value));
+}

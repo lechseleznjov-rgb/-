@@ -1,0 +1,894 @@
+/**
+ * AGRO VELES — Component Specifications
+ * CSS Reference for Development Team
+ * Version: 2.0
+ */
+
+/* ========================================
+   1. CSS VARIABLES (Design Tokens)
+   ======================================== */
+
+:root {
+  /* Brand Colors */
+  --av-primary: #1E3A2F;
+  --av-secondary: #2D5A4A;
+  --av-accent: #C9A227;
+  
+  /* Background Colors */
+  --av-bg: #0F1F1A;
+  --av-surface: #1A2E26;
+  --av-surface-hover: #1E3A2F;
+  
+  /* Border Colors */
+  --av-border: #2D4A3E;
+  --av-border-hover: #4CAF50;
+  --av-border-focus: #C9A227;
+  
+  /* Text Colors */
+  --av-text: #FFFFFF;
+  --av-text-secondary: #8BA89C;
+  --av-text-muted: #5A7A6E;
+  
+  /* Status Colors */
+  --av-success: #4CAF50;
+  --av-warning: #FFC107;
+  --av-danger: #F44336;
+  --av-info: #2196F3;
+  
+  /* Spacing Scale */
+  --av-space-xs: 4px;
+  --av-space-sm: 8px;
+  --av-space-md: 12px;
+  --av-space-lg: 16px;
+  --av-space-xl: 24px;
+  --av-space-2xl: 32px;
+  
+  /* Border Radius */
+  --av-radius-sm: 4px;
+  --av-radius-md: 6px;
+  --av-radius-lg: 8px;
+  --av-radius-xl: 12px;
+  
+  /* Shadows */
+  --av-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --av-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.2);
+  --av-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.3);
+  
+  /* Transitions */
+  --av-transition-fast: 0.15s ease;
+  --av-transition-normal: 0.2s ease;
+  --av-transition-slow: 0.3s ease;
+  
+  /* Typography */
+  --av-font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  --av-font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  
+  /* Layout */
+  --av-header-height: 56px;
+  --av-header-height-tablet: 52px;
+  --av-header-height-mobile: 48px;
+  --av-results-bar-height: 64px;
+  --av-results-bar-height-tablet: 56px;
+  --av-results-bar-height-mobile: 52px;
+  --av-tab-bar-height: 40px;
+  --av-bottom-nav-height: 56px;
+  
+  /* Calculator Panel */
+  --av-calc-width: 520px;
+  --av-calc-width-tablet: 100%;
+}
+
+/* ========================================
+   2. BASE STYLES
+   ======================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--av-font-family);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--av-text);
+  background-color: var(--av-bg);
+}
+
+/* ========================================
+   3. TYPOGRAPHY
+   ======================================== */
+
+.av-h1 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  color: var(--av-text);
+}
+
+.av-h2 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--av-text);
+}
+
+.av-h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--av-text);
+}
+
+.av-body {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--av-text);
+}
+
+.av-small {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--av-text-secondary);
+}
+
+.av-micro {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+  color: var(--av-text-secondary);
+}
+
+.av-number {
+  font-family: var(--av-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+/* ========================================
+   4. BUTTONS
+   ======================================== */
+
+.av-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--av-space-sm);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  border: none;
+  border-radius: var(--av-radius-md);
+  cursor: pointer;
+  transition: all var(--av-transition-normal);
+}
+
+.av-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Button Sizes */
+.av-btn--sm {
+  height: 28px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+.av-btn--md {
+  height: 32px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+.av-btn--lg {
+  height: 40px;
+  padding: 0 24px;
+  font-size: 14px;
+}
+
+/* Button Variants */
+.av-btn--primary {
+  background-color: var(--av-secondary);
+  color: var(--av-text);
+}
+
+.av-btn--primary:hover:not(:disabled) {
+  background-color: var(--av-primary);
+}
+
+.av-btn--secondary {
+  background-color: transparent;
+  color: var(--av-text);
+  border: 1px solid var(--av-border);
+}
+
+.av-btn--secondary:hover:not(:disabled) {
+  border-color: var(--av-border-hover);
+  background-color: var(--av-surface-hover);
+}
+
+.av-btn--accent {
+  background-color: var(--av-accent);
+  color: var(--av-bg);
+}
+
+.av-btn--accent:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.av-btn--ghost {
+  background-color: transparent;
+  color: var(--av-text-secondary);
+}
+
+.av-btn--ghost:hover:not(:disabled) {
+  color: var(--av-text);
+  background-color: var(--av-surface);
+}
+
+.av-btn--danger {
+  background-color: var(--av-danger);
+  color: var(--av-text);
+}
+
+/* Icon Button */
+.av-btn--icon {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+
+.av-btn--icon-sm {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+}
+
+/* ========================================
+   5. INPUTS
+   ======================================== */
+
+.av-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--av-text);
+  background-color: var(--av-bg);
+  border: 1px solid var(--av-border);
+  border-radius: var(--av-radius-md);
+  transition: all var(--av-transition-normal);
+}
+
+.av-input::placeholder {
+  color: var(--av-text-muted);
+}
+
+.av-input:hover {
+  border-color: var(--av-border-hover);
+}
+
+.av-input:focus {
+  outline: none;
+  border-color: var(--av-border-focus);
+  box-shadow: 0 0 0 2px rgba(201, 162, 39, 0.2);
+}
+
+.av-input--error {
+  border-color: var(--av-danger);
+  background-color: rgba(244, 67, 54, 0.1);
+}
+
+.av-input--success {
+  border-color: var(--av-success);
+  background-color: rgba(76, 175, 80, 0.1);
+}
+
+/* Input with icon */
+.av-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.av-input-wrapper .av-input {
+  padding-left: 36px;
+}
+
+.av-input-wrapper__icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--av-text-secondary);
+  pointer-events: none;
+}
+
+/* ========================================
+   6. TOGGLES & SWITCHES
+   ======================================== */
+
+/* Toggle Button Group */
+.av-toggle-group {
+  display: flex;
+  gap: var(--av-space-sm);
+}
+
+.av-toggle-btn {
+  flex: 1;
+  height: 32px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--av-text-secondary);
+  background-color: transparent;
+  border: 1px solid var(--av-border);
+  border-radius: var(--av-radius-md);
+  cursor: pointer;
+  transition: all var(--av-transition-normal);
+}
+
+.av-toggle-btn:hover {
+  color: var(--av-text);
+  border-color: var(--av-border-hover);
+}
+
+.av-toggle-btn--active {
+  color: var(--av-text);
+  background-color: var(--av-secondary);
+  border-color: var(--av-success);
+}
+
+/* VAT Toggle (small) */
+.av-vat-toggle {
+  display: flex;
+  gap: var(--av-space-xs);
+}
+
+.av-vat-btn {
+  width: 48px;
+  height: 40px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--av-text-secondary);
+  background-color: transparent;
+  border: 1px solid var(--av-border);
+  border-radius: var(--av-radius-md);
+  cursor: pointer;
+  transition: all var(--av-transition-normal);
+}
+
+.av-vat-btn--active {
+  color: var(--av-text);
+  background-color: var(--av-secondary);
+  border-color: var(--av-success);
+}
+
+/* ========================================
+   7. CARDS
+   ======================================== */
+
+.av-card {
+  width: 100%;
+  padding: var(--av-space-lg);
+  background-color: var(--av-surface);
+  border: 1px solid var(--av-border);
+  border-radius: var(--av-radius-lg);
+  cursor: pointer;
+  transition: all var(--av-transition-normal);
+}
+
+.av-card:hover {
+  background-color: var(--av-surface-hover);
+  border-color: var(--av-border-hover);
+  box-shadow: var(--av-shadow-md);
+}
+
+/* Card Header */
+.av-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--av-space-md);
+}
+
+.av-card__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--av-text);
+}
+
+/* Card Body */
+.av-card__body {
+  margin-bottom: var(--av-space-md);
+}
+
+/* Card Footer */
+.av-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--av-space-md);
+  border-top: 1px solid var(--av-border);
+}
+
+/* Status Indicator */
+.av-status {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.av-status--active { background-color: var(--av-success); }
+.av-status--warning { background-color: var(--av-warning); }
+.av-status--danger { background-color: var(--av-danger); }
+
+/* ========================================
+   8. TAGS & CHIPS
+   ======================================== */
+
+.av-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--av-text-secondary);
+  background-color: var(--av-bg);
+  border-radius: var(--av-radius-sm);
+}
+
+.av-tag--category {
+  background-color: var(--av-bg);
+}
+
+.av-tag--priority-high {
+  color: var(--av-success);
+  background-color: rgba(76, 175, 80, 0.2);
+  border: 1px solid var(--av-success);
+}
+
+.av-tag--priority-medium {
+  color: var(--av-warning);
+  background-color: rgba(255, 193, 7, 0.2);
+  border: 1px solid var(--av-warning);
+}
+
+.av-tag--priority-low {
+  color: var(--av-danger);
+  background-color: rgba(244, 67, 54, 0.2);
+  border: 1px solid var(--av-danger);
+}
+
+/* ========================================
+   9. TABS
+   ======================================== */
+
+.av-tabs {
+  display: flex;
+  width: 100%;
+  height: var(--av-tab-bar-height);
+  background-color: var(--av-surface);
+  border-bottom: 1px solid var(--av-border);
+}
+
+.av-tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--av-space-sm);
+  padding: 0 var(--av-space-lg);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--av-text-secondary);
+  background-color: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all var(--av-transition-normal);
+}
+
+.av-tab:hover {
+  color: var(--av-text);
+}
+
+.av-tab--active {
+  font-weight: 600;
+  color: var(--av-text);
+  border-bottom-color: var(--av-accent);
+}
+
+.av-tab__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--av-text);
+  background-color: var(--av-secondary);
+  border-radius: 10px;
+}
+
+/* ========================================
+   10. COLLAPSIBLE SECTIONS
+   ======================================== */
+
+.av-section {
+  width: 100%;
+  margin-top: var(--av-space-sm);
+  background-color: var(--av-surface);
+  border-radius: var(--av-radius-md);
+  overflow: hidden;
+}
+
+.av-section__header {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  padding: 0 var(--av-space-lg);
+  cursor: pointer;
+  user-select: none;
+}
+
+.av-section__icon {
+  width: 16px;
+  margin-right: var(--av-space-sm);
+  transition: transform var(--av-transition-normal);
+}
+
+.av-section--expanded .av-section__icon {
+  transform: rotate(90deg);
+}
+
+.av-section__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--av-text);
+}
+
+.av-section__content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--av-transition-slow);
+}
+
+.av-section--expanded .av-section__content {
+  max-height: 1000px;
+  padding: var(--av-space-md) var(--av-space-lg) var(--av-space-lg);
+}
+
+/* ========================================
+   11. RESULTS BAR
+   ======================================== */
+
+.av-results-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  height: var(--av-results-bar-height);
+  padding: 0 var(--av-space-xl);
+  display: flex;
+  align-items: center;
+  gap: var(--av-space-xl);
+  background-color: var(--av-surface);
+  border-top: 1px solid var(--av-border);
+}
+
+.av-result {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.av-result__label {
+  font-size: 11px;
+  color: var(--av-text-secondary);
+}
+
+.av-result__value {
+  font-family: var(--av-font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.av-result__value--positive {
+  color: var(--av-success);
+}
+
+.av-result__value--negative {
+  color: var(--av-danger);
+}
+
+.av-result__unit {
+  font-size: 11px;
+  color: var(--av-text-secondary);
+}
+
+/* ========================================
+   12. FILTER PANEL
+   ======================================== */
+
+.av-filter-panel {
+  width: 100%;
+  padding: var(--av-space-lg);
+  background-color: var(--av-surface);
+  border-bottom: 1px solid var(--av-border);
+}
+
+.av-filter-section {
+  margin-bottom: var(--av-space-lg);
+}
+
+.av-filter-section__label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--av-text-secondary);
+  margin-bottom: var(--av-space-sm);
+}
+
+.av-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--av-space-sm);
+}
+
+.av-filter-chip {
+  height: 28px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--av-text-secondary);
+  background-color: transparent;
+  border: 1px solid var(--av-border);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all var(--av-transition-normal);
+}
+
+.av-filter-chip:hover {
+  color: var(--av-text);
+  border-color: var(--av-border-hover);
+}
+
+.av-filter-chip--active {
+  color: var(--av-text);
+  background-color: var(--av-secondary);
+  border-color: var(--av-success);
+}
+
+/* ========================================
+   13. LAYOUT COMPONENTS
+   ======================================== */
+
+/* Header */
+.av-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--av-header-height);
+  padding: 0 var(--av-space-xl);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--av-surface);
+  border-bottom: 1px solid var(--av-border);
+}
+
+/* Main Layout Grid */
+.av-layout {
+  display: grid;
+  grid-template-columns: var(--av-calc-width) 1fr;
+  gap: var(--av-space-xl);
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: var(--av-space-xl);
+  padding-top: calc(var(--av-header-height) + var(--av-space-xl));
+  padding-bottom: calc(var(--av-results-bar-height) + var(--av-space-xl));
+}
+
+/* Calculator Panel */
+.av-calculator {
+  position: sticky;
+  top: calc(var(--av-header-height) + var(--av-space-xl));
+  height: calc(100vh - var(--av-header-height) - var(--av-results-bar-height) - var(--av-space-xl) * 2);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--av-border) transparent;
+}
+
+.av-calculator::-webkit-scrollbar {
+  width: 6px;
+}
+
+.av-calculator::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.av-calculator::-webkit-scrollbar-thumb {
+  background-color: var(--av-border);
+  border-radius: 3px;
+}
+
+/* Order Book */
+.av-order-book {
+  height: calc(100vh - var(--av-header-height) - var(--av-results-bar-height) - var(--av-space-xl) * 2);
+  overflow-y: auto;
+}
+
+/* ========================================
+   14. RESPONSIVE BREAKPOINTS
+   ======================================== */
+
+/* Tablet (768px - 1023px) */
+@media (max-width: 1023px) {
+  :root {
+    --av-header-height: var(--av-header-height-tablet);
+    --av-results-bar-height: var(--av-results-bar-height-tablet);
+  }
+  
+  .av-layout {
+    grid-template-columns: 1fr;
+    padding: var(--av-space-lg);
+    padding-top: calc(var(--av-header-height) + var(--av-space-lg));
+  }
+  
+  .av-calculator {
+    position: relative;
+    top: 0;
+    height: auto;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .av-order-book {
+    height: auto;
+  }
+}
+
+/* Mobile (< 768px) */
+@media (max-width: 767px) {
+  :root {
+    --av-header-height: var(--av-header-height-mobile);
+    --av-results-bar-height: var(--av-results-bar-height-mobile);
+  }
+  
+  .av-layout {
+    padding: var(--av-space-md);
+    padding-top: calc(var(--av-header-height) + var(--av-space-md));
+    padding-bottom: calc(var(--av-bottom-nav-height) + var(--av-results-bar-height) + var(--av-space-md));
+  }
+  
+  .av-results-bar {
+    padding: 0 var(--av-space-md);
+    gap: var(--av-space-md);
+  }
+  
+  .av-result__value {
+    font-size: 14px;
+  }
+}
+
+/* ========================================
+   15. UTILITY CLASSES
+   ======================================== */
+
+.av-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.av-text-positive { color: var(--av-success); }
+.av-text-negative { color: var(--av-danger); }
+.av-text-warning { color: var(--av-warning); }
+.av-text-accent { color: var(--av-accent); }
+
+.av-text-right { text-align: right; }
+.av-text-center { text-align: center; }
+
+.av-flex { display: flex; }
+.av-flex-col { flex-direction: column; }
+.av-items-center { align-items: center; }
+.av-justify-between { justify-content: space-between; }
+.av-gap-sm { gap: var(--av-space-sm); }
+.av-gap-md { gap: var(--av-space-md); }
+
+.av-w-full { width: 100%; }
+.av-h-full { height: 100%; }
+
+.av-mt-sm { margin-top: var(--av-space-sm); }
+.av-mt-md { margin-top: var(--av-space-md); }
+.av-mb-sm { margin-bottom: var(--av-space-sm); }
+.av-mb-md { margin-bottom: var(--av-space-md); }
+
+.av-hidden { display: none; }
+
+/* ========================================
+   16. ANIMATIONS
+   ======================================== */
+
+@keyframes av-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes av-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes av-slide-up {
+  from { 
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes av-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.av-animate-spin {
+  animation: av-spin 1s linear infinite;
+}
+
+.av-animate-fade-in {
+  animation: av-fade-in 0.2s ease;
+}
+
+.av-animate-slide-up {
+  animation: av-slide-up 0.25s ease;
+}
+
+.av-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--av-surface) 25%,
+    var(--av-surface-hover) 50%,
+    var(--av-surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: av-shimmer 1.5s infinite;
+}

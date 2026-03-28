@@ -3,6 +3,7 @@ import { UserMode, TaxMode } from './enums';
 export interface CalculatorInputs {
   mode: UserMode;
   taxMode: TaxMode;
+  agentCommission: number | null;
   sellerPrice: number | null;
   sellerPriceWithVAT: boolean;
   buyerPrice: number | null;

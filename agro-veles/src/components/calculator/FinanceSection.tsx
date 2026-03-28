@@ -1,54 +1,69 @@
 'use client';
 
-import { useCalculatorStore } from '@/stores';
+import { Landmark, Percent } from 'lucide-react';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { useCalculatorStore } from '@/stores';
 
 export function FinanceSection() {
   const { paymentDays, financingRate, setInput } = useCalculatorStore();
 
   return (
-    <div className="space-y-4">
-      <h3 className="text-base font-semibold text-[#F0F6FC]">Финансирование</h3>
-      
-      <div className="grid grid-cols-2 gap-4">
-        <div className="space-y-2">
-          <Label className="text-[#8B949E] text-sm">Постоплата, дней</Label>
+    <section className="section-card">
+      <div className="flex items-start gap-3">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-wheat-soft text-wheat">
+          <Landmark className="h-5 w-5" />
+        </div>
+        <div>
+          <h3 className="display-subtle text-xl text-foreground">Финансирование</h3>
+          <p className="mt-1 text-sm leading-6 text-muted-foreground">
+            Сценарий постоплаты влияет на стоимость денег, поэтому держим его прямо в калькуляторе.
+          </p>
+        </div>
+      </div>
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        <label className="space-y-2">
+          <span className="text-sm font-medium text-ink-soft">Постоплата, дней</span>
           <Input
             type="number"
             placeholder="0"
             value={paymentDays}
-            onChange={(e) => setInput('paymentDays', Number(e.target.value) || 0)}
-            className="bg-[#0D1117] border-[#30363D] text-[#F0F6FC] font-mono"
+            onChange={(event) => setInput('paymentDays', event.target.value ? Number(event.target.value) : 0)}
+            className="bg-surface-soft"
           />
-        </div>
-        <div className="space-y-2">
-          <Label className="text-[#8B949E] text-sm">Ставка, % годовых</Label>
+        </label>
+
+        <label className="space-y-2">
+          <span className="flex items-center gap-2 text-sm font-medium text-ink-soft">
+            <Percent className="h-4 w-4" />
+            Ставка, % годовых
+          </span>
           <Input
             type="number"
             placeholder="18"
             value={financingRate}
-            onChange={(e) => setInput('financingRate', Number(e.target.value) || 0)}
-            className="bg-[#0D1117] border-[#30363D] text-[#F0F6FC] font-mono"
+            onChange={(event) => setInput('financingRate', event.target.value ? Number(event.target.value) : 0)}
+            className="bg-surface-soft"
           />
-        </div>
+        </label>
       </div>
 
-      <div className="flex gap-2">
-        {[0, 14, 21, 30].map((days) => (
+      <div className="flex flex-wrap gap-2">
+        {[0, 5, 7, 10, 14, 21, 30].map((days) => (
           <button
             key={days}
+            type="button"
             onClick={() => setInput('paymentDays', days)}
-            className={`px-3 py-1 text-xs rounded transition-colors ${
+            className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
               paymentDays === days
-                ? 'bg-brand-500 text-white'
-                : 'bg-[#21262D] text-[#8B949E] hover:bg-[#2D333B]'
+                ? 'border-transparent bg-foreground text-ink-inverse'
+                : 'border-line bg-surface-soft text-foreground hover:bg-muted'
             }`}
           >
             {days === 0 ? 'Предоплата' : `${days} дн`}
           </button>
         ))}
       </div>
-    </div>
+    </section>
   );
 }

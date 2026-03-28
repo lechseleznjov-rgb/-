@@ -1,9 +1,18 @@
-import { OrderType, OrderStatus, CropType } from './enums';
+import {
+  CropType,
+  ListingBoard,
+  ListingSource,
+  OrderStatus,
+  OrderType,
+} from './enums';
 
 export interface Order {
   id: string;
+  board: ListingBoard;
+  source: ListingSource;
   type: OrderType;
   status: OrderStatus;
+  published: boolean;
   crop: CropType;
   cropName: string;
   quality: string;
@@ -21,11 +30,12 @@ export interface Order {
   createdAt: string;
   updatedAt: string;
   priority: 'high' | 'medium' | 'low';
+  isAcceptance: boolean;
+  paymentDays: number;
   comments: string;
 }
 
 export interface OrderFilters {
-  type?: OrderType;
   status?: OrderStatus;
   crop?: CropType;
   region?: string;
@@ -33,10 +43,13 @@ export interface OrderFilters {
   maxPrice?: number;
   minVolume?: number;
   maxVolume?: number;
+  acceptanceOnly?: boolean;
   search?: string;
 }
 
 export interface OrderSort {
-  field: string;
+  field: 'updatedAt' | 'price' | 'volume' | 'paymentDays';
   direction: 'asc' | 'desc';
 }
+
+export type OrderDraft = Omit<Order, 'id' | 'createdAt' | 'updatedAt'>;

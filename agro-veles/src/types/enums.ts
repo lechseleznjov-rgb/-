@@ -3,6 +3,17 @@ export enum UserMode {
   AGENT = 'agent',
 }
 
+export enum ListingBoard {
+  COMPANY_OFFERS = 'company-offers',
+  COMPANY_DEMAND = 'company-demand',
+  PARTNER_REQUESTS = 'partner-requests',
+}
+
+export enum ListingSource {
+  COMPANY = 'company',
+  PARTNER = 'partner',
+}
+
 export enum TaxMode {
   OSNO = 'osno',
   USN = 'usn',
